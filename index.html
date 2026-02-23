@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streaker - Task Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Top Bar -->
+        <header id="top-bar">
+            <div class="top-left">
+                <span id="coin-display">0</span>
+            </div>
+            <h1 class="logo">Streaker</h1>
+            <div class="top-right">
+                <div id="streak-display">
+                    <span id="streak-flame">&#x1f525;</span>
+                    <span id="streak-count">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav id="main-nav">
+            <button class="nav-btn active" data-tab="home">Home</button>
+            <button class="nav-btn" data-tab="tasks">Tasks</button>
+            <button class="nav-btn" data-tab="shop">Shop</button>
+            <button class="nav-btn" data-tab="inventory">Inventory</button>
+        </nav>
+
+        <!-- HOME TAB -->
+        <section id="tab-home" class="tab-content active">
+            <div id="room-container">
+                <div id="room">
+                    <!-- Floor -->
+                    <div id="room-floor"></div>
+                    <!-- Back wall -->
+                    <div id="room-wall"></div>
+                    <!-- Furniture slots -->
+                    <div id="furniture-layer"></div>
+                    <!-- Character -->
+                    <div id="character">
+                        <div id="char-body">
+                            <div id="char-head">
+                                <div class="char-eye left"></div>
+                                <div class="char-eye right"></div>
+                                <div class="char-mouth"></div>
+                            </div>
+                            <div id="char-torso"></div>
+                            <div id="char-legs">
+                                <div class="char-leg left"></div>
+                                <div class="char-leg right"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="home-stats">
+                <div class="stat-card">
+                    <span class="stat-label">Today's Progress</span>
+                    <div class="progress-bar">
+                        <div id="daily-progress" class="progress-fill"></div>
+                    </div>
+                    <span id="daily-progress-text" class="stat-value">0 / 0 tasks</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Current Streak</span>
+                    <span id="home-streak" class="stat-value big">0 days</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Total Points Earned</span>
+                    <span id="total-points" class="stat-value">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASKS TAB -->
+        <section id="tab-tasks" class="tab-content">
+            <div id="tasks-header">
+                <h2>My Tasks</h2>
+                <button id="add-task-btn">+ New Task</button>
+            </div>
+            <div id="task-list"></div>
+
+            <!-- Add/Edit Task Modal -->
+            <div id="task-modal" class="modal hidden">
+                <div class="modal-backdrop"></div>
+                <div class="modal-content">
+                    <h3 id="modal-title">New Task</h3>
+                    <label>Task Name
+                        <input type="text" id="task-name-input" placeholder="e.g. Morning workout" maxlength="60">
+                    </label>
+                    <label>Points Reward
+                        <div class="points-selector">
+                            <button class="points-btn" data-points="5">5</button>
+                            <button class="points-btn" data-points="10">10</button>
+                            <button class="points-btn selected" data-points="15">15</button>
+                            <button class="points-btn" data-points="25">25</button>
+                            <button class="points-btn" data-points="50">50</button>
+                        </div>
+                    </label>
+                    <label>Category
+                        <select id="task-category-input">
+                            <option value="health">Health</option>
+                            <option value="work">Work</option>
+                            <option value="learning">Learning</option>
+                            <option value="social">Social</option>
+                            <option value="creative">Creative</option>
+                            <option value="chores">Chores</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </label>
+                    <label>Repeat
+                        <select id="task-repeat-input">
+                            <option value="daily">Daily</option>
+                            <option value="weekdays">Weekdays</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="once">One-time</option>
+                        </select>
+                    </label>
+                    <div class="modal-actions">
+                        <button id="modal-cancel" class="btn-secondary">Cancel</button>
+                        <button id="modal-save" class="btn-primary">Save</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHOP TAB -->
+        <section id="tab-shop" class="tab-content">
+            <div id="shop-header">
+                <h2>Shop</h2>
+                <div class="shop-coins">
+                    <span id="shop-coin-display">0</span>
+                </div>
+            </div>
+            <div id="shop-categories">
+                <button class="shop-cat-btn active" data-shop-cat="furniture">Furniture</button>
+                <button class="shop-cat-btn" data-shop-cat="wallpaper">Wallpaper</button>
+                <button class="shop-cat-btn" data-shop-cat="flooring">Flooring</button>
+                <button class="shop-cat-btn" data-shop-cat="clothing">Clothing</button>
+            </div>
+            <div id="shop-items"></div>
+        </section>
+
+        <!-- INVENTORY TAB -->
+        <section id="tab-inventory" class="tab-content">
+            <div id="inventory-header">
+                <h2>My Stuff</h2>
+            </div>
+            <div id="inventory-categories">
+                <button class="inv-cat-btn active" data-inv-cat="furniture">Furniture</button>
+                <button class="inv-cat-btn" data-inv-cat="wallpaper">Wallpaper</button>
+                <button class="inv-cat-btn" data-inv-cat="flooring">Flooring</button>
+                <button class="inv-cat-btn" data-inv-cat="clothing">Clothing</button>
+            </div>
+            <div id="inventory-items"></div>
+        </section>
+
+        <!-- Toast -->
+        <div id="toast" class="hidden"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
